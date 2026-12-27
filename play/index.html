@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/yearsick/play/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Play Yearsick in the browser with a sample camera roll. Photos you open stay in this tab.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#120504">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Yearsick">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Yearsick</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #120504; }
+    /* A strip that develops while the game loads. */
+    #wait { position: fixed; inset: 0; display: grid; place-content: center; }
+    #wait i { display: inline-block; width: 38px; height: 6px; margin-right: 3px; background: #5c140a; animation: d 2s infinite; }
+    #wait i:nth-child(2) { animation-delay: .2s } #wait i:nth-child(3) { animation-delay: .4s }
+    #wait i:nth-child(4) { animation-delay: .6s } #wait i:nth-child(5) { animation-delay: .8s }
+    @keyframes d { 30%, 70% { background: #ff3a1d } }
+    @media (prefers-reduced-motion: reduce) { #wait i { animation: none } }
+  </style>
+</head>
+<body>
+  <div id="wait" role="status" aria-label="Loading"><div><i></i><i></i><i></i><i></i><i></i></div></div>
+  <script>addEventListener("flutter-first-frame", () => document.getElementById("wait").remove());</script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

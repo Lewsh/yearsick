@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yearsick: a game played with your own camera roll</title>
+<meta name="description" content="Yearsick picks photos from your camera roll and asks when they were taken. Your photos stay on your phone. Play a sample roll in the browser.">
+<meta name="theme-color" content="#120504">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yearsick">
+<meta property="og:description" content="A game played with your own camera roll. When was this?">
+<meta property="og:image" content="https://lewsh.github.io/yearsick/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/ysflex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip the game</a>
+
+<header class="play" id="play" data-state="ask">
+  <div class="lit" aria-hidden="true"></div>
+  <div class="photo">
+    <picture>
+      <source media="(min-width: 900px)" srcset="assets/q72.webp">
+      <img id="photo" src="assets/q72-s.webp" alt="Sample photo: a border collie on a pebble beach" width="720" height="960" fetchpriority="high" style="--pos: 50% 15%">
+    </picture>
+    <svg id="stamp" aria-hidden="true"></svg>
+  </div>
+
+  <div class="desk">
+    <div class="bar">
+      <a class="logo" href="./">Yearsick</a>
+      <div class="strip" id="strip" role="img" aria-label="Five photos, none answered yet"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="link" id="sound" type="button" aria-pressed="false">Sound off</button>
+    </div>
+
+    <div class="question">
+      <h1 class="wide" id="lead">When was this?</h1>
+      <div class="year" id="year" aria-hidden="true">2016</div>
+      <p class="say" id="say" aria-live="polite">Yearsick asks you this about your own photos. This one belongs to a stranger, so take a guess.</p>
+    </div>
+
+    <div class="dial">
+      <button class="step" id="earlier" type="button" aria-label="One year earlier"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+      <div class="ribbon" id="ribbon" role="slider" tabindex="0" aria-label="Year" aria-valuemin="2010" aria-valuemax="2026" aria-valuenow="2016"><div id="ticks"></div><b></b></div>
+      <button class="step" id="later" type="button" aria-label="One year later"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+
+    <div class="actions">
+      <button class="go" id="lock" type="button">Lock in</button>
+      <a class="go second" id="full" href="play/" hidden>Play the whole game</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="paper about" id="about">
+    <h2 class="shout" aria-label="Homesick is about places. Yearsick is about years.">
+      <span data-fit>Homesick</span><span data-fit>is about places.</span><span data-fit class="hot">Yearsick</span><span data-fit>is about years.</span>
+    </h2>
+    <div class="cols">
+      <p class="say">Your camera roll knows when everything happened. You probably don't. Yearsick picks five photos a day and asks.</p>
+      <p>You drag to a date and lock it in. Then the lights come on: the real date, how far off you were, and the other photos from that week. Five photos take about two minutes. The next five arrive tomorrow.</p>
+    </div>
+  </section>
+
+  <section class="room film">
+    <h2 class="shout"><span data-fit>How it plays</span></h2>
+    <div class="reel" tabindex="0" role="group" aria-label="Screens from the game. Scroll sideways.">
+      <figure><img loading="lazy" src="assets/s-date.webp" width="585" height="1266" alt="Date: a photo above a very large year and a ribbon of months to drag"><figcaption><b>Date</b>Name the year, the month or, if you dare, the day.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/s-reveal.webp" width="585" height="1266" alt="The answer: the photo as a print with its date stamp, and how far off the guess was"><figcaption><b>Lights on</b>The true date, burned into the corner like an old camera did.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/s-order.webp" width="585" height="1266" alt="Order: five photos stacked from oldest to newest"><figcaption><b>Order</b>Put them in the order they happened. Harder when they share a week.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/s-place.webp" width="585" height="1266" alt="Place: a photo above a dark red world map"><figcaption><b>Place</b>Tap the map. It works with no connection, from the location saved in the photo.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/s-match.webp" width="585" height="1266" alt="Match: which of three photos is from the same day"><figcaption><b>Match</b>One of these is from the same day. The others only look like it.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/s-again.webp" width="585" height="1266" alt="Again: an old photo laid over a new one, ready to compare"><figcaption><b>Again</b>Stand where you stood. The old photo is a ghost over the camera, then the two line up. Phone only.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/s-together.webp" width="585" height="1266" alt="Together: hand the phone to somebody else"><figcaption><b>Together</b>Pass the phone. Two memories, one photo, no accounts.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="year-wall" id="wall">
+    <div class="sticky">
+      <div class="grid" aria-hidden="true">
+        <img loading="lazy" src="assets/w25.webp" alt=""><img loading="lazy" src="assets/w28.webp" alt=""><img loading="lazy" src="assets/w29.webp" alt=""><img loading="lazy" src="assets/w34.webp" alt=""><img loading="lazy" src="assets/w36.webp" alt=""><img loading="lazy" src="assets/w38.webp" alt=""><img loading="lazy" src="assets/w40.webp" alt=""><img loading="lazy" src="assets/w47.webp" alt=""><img loading="lazy" src="assets/w49.webp" alt=""><img loading="lazy" src="assets/w50.webp" alt=""><img loading="lazy" src="assets/w52.webp" alt=""><img loading="lazy" src="assets/w53.webp" alt="">
+      </div>
+      <div class="caption">
+        <h2 class="shout"><span data-fit data-max="300">2018</span></h2>
+        <p class="say">A year develops as you answer it. When enough of it is back, Yearsick tells you what kind of year it was.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper privacy" id="privacy">
+    <h2 class="shout"><span data-fit>Your photos</span><span data-fit>stay on your phone.</span></h2>
+    <div class="cols">
+      <p class="say">There is no server that could receive them. Yearsick reads your roll the way a gallery app does, on the device, and works in flight mode.</p>
+      <dl>
+        <div><dt>What it reads</dt><dd>Dates, places and the photos themselves, from the ones you allow. All of them or a few.</dd></div>
+        <div><dt>What it sends</dt><dd>Nothing, to us or anybody else. No account, no analytics, no ads. Your photos never train AI.</dd></div>
+        <div><dt>Faces</dt><dd>Not recognised, not looked for.</dd></div>
+        <div><dt>What you share</dt><dd>Your score, without photos, unless you add one yourself. Its location and date are left out of the file.</dd></div>
+        <div><dt>Photos that hurt</dt><dd>Hide one, a whole day, or years of them. Every question has the button.</dd></div>
+      </dl>
+    </div>
+    <a class="inline" href="privacy.html">Read the privacy policy</a>
+  </section>
+
+  <section class="paper price">
+    <h2 class="shout"><span data-fit>Free every day.</span></h2>
+    <div class="cols">
+      <p class="say">Today's five, games together, sharing and your archive cost nothing and stay that way.</p>
+      <p>Yearsick Plus opens unlimited games in every mode and every past year in review. You buy it once. There is no subscription.</p>
+    </div>
+  </section>
+</main>
+
+<section class="end">
+  <h2 class="shout"><span data-fit>When was that?</span></h2>
+  <p class="say">Play the whole game in the browser with a sample roll, or open photos from this device. They are read in the tab and never uploaded.</p>
+  <a class="go" href="play/">Play in the browser</a>
+  <p class="note">The iPhone and Android apps are finished but not in the stores yet.</p>
+</section>
+
+<footer class="room">
+  <span class="logo">Yearsick</span>
+  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="credits.html">Photo credits</a></nav>
+  <p>The photos on this page are CC0. Their dates and the life they tell are invented.</p>
+</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>
